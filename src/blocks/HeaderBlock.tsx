@@ -1,15 +1,21 @@
 import { ThemeToggle } from '../components/ThemeToggle';
+import type { SectionId } from '../hooks/useSectionNavigation';
 
 const NAV_LINKS = [
-  { href: '#services', label: 'Services' },
-  { href: '#systems', label: 'Systems' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#credentials', label: 'Credentials' },
-  { href: '#contact', label: 'Contact' },
+  { id: 'services', href: '#services', label: 'Services' },
+  { id: 'systems', href: '#systems', label: 'Systems' },
+  { id: 'experience', href: '#experience', label: 'Experience' },
+  { id: 'skills', href: '#skills', label: 'Skills' },
+  { id: 'credentials', href: '#credentials', label: 'Credentials' },
+  { id: 'contact', href: '#contact', label: 'Contact' },
 ] as const;
 
-export function HeaderBlock() {
+interface HeaderBlockProps {
+  activeSection: SectionId;
+  onNavigate: (id: SectionId) => void;
+}
+
+export function HeaderBlock({ activeSection, onNavigate }: HeaderBlockProps) {
   return (
     <header className="site-header" data-block="header">
       <a href="#main-content" className="skip-link visually-hidden">
@@ -17,7 +23,7 @@ export function HeaderBlock() {
       </a>
 
       <div className="container site-header__inner">
-        <a href="#hero" className="brand-mark">
+        <a href="#hero" className="brand-mark" onClick={() => onNavigate('hero')}>
           <span className="brand-mark__mono" aria-hidden="true">
             OC://
           </span>
@@ -28,7 +34,12 @@ export function HeaderBlock() {
           <ul className="primary-nav__list">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="primary-nav__link">
+                <a
+                  href={link.href}
+                  className="primary-nav__link"
+                  aria-current={activeSection === link.id ? 'location' : undefined}
+                  onClick={() => onNavigate(link.id)}
+                >
                   {link.label}
                 </a>
               </li>
@@ -38,13 +49,15 @@ export function HeaderBlock() {
 
         <div className="site-header__actions">
           <ThemeToggle />
-          <a href="#contact" className="btn btn--primary btn--sm">
+          <a
+            href="#contact"
+            className="btn btn--primary btn--sm"
+            onClick={() => onNavigate('contact')}
+          >
             Let&apos;s Talk
           </a>
         </div>
       </div>
-
-      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }

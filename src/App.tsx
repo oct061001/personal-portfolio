@@ -7,14 +7,14 @@ import { SkillsBlock } from './blocks/SkillsBlock';
 import { CredentialsBlock } from './blocks/CredentialsBlock';
 import { ContactBlock } from './blocks/ContactBlock';
 import { FooterBlock } from './blocks/FooterBlock';
-import { useScrollRevealFallback } from './hooks/useScrollRevealFallback';
+import { useSectionNavigation } from './hooks/useSectionNavigation';
 
 export function App() {
-  useScrollRevealFallback();
+  const { activeSection, lockNavTarget } = useSectionNavigation();
 
   return (
     <div className="portfolio-shell">
-      <HeaderBlock />
+      <HeaderBlock activeSection={activeSection} onNavigate={lockNavTarget} />
 
       <main id="main-content" tabIndex={-1}>
         <HeroBlock />

@@ -175,6 +175,8 @@
   html {
     box-sizing: border-box;
     text-size-adjust: 100%;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--header-height);
   }
 
   body,
@@ -253,10 +255,6 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
-
-  [id] {
-    scroll-margin-top: calc(var(--header-height) + 1.5rem);
-  }
 }
 
 @layer layout {
@@ -272,11 +270,16 @@
   }
 
   .block {
-    padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+    min-block-size: calc(100dvb - var(--header-height));
+    display: grid;
+    align-content: center;
+    padding-block: clamp(4rem, 9dvh, 6.5rem);
+    scroll-snap-align: start;
   }
 
   .block--hero {
-    padding-block: clamp(3.75rem, 7.5vw, 6rem);
+    min-block-size: calc(100dvb - var(--header-height));
+    padding-block: clamp(3.5rem, 7dvh, 5.5rem);
     background-image:
       radial-gradient(
         circle at 18% 22%,
@@ -297,8 +300,7 @@
   }
 
   .block--surface {
-    background-color: color-mix(in oklab, var(--bg-surface) 42%, transparent);
-    border-block: 1px solid var(--border-subtle);
+    background-color: transparent;
   }
 
   .hero-grid {
@@ -395,6 +397,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.45rem 0.85rem;
+    border: 1px solid transparent;
     border-radius: 999px;
     text-decoration: none;
     font-size: 0.88rem;
@@ -406,6 +409,13 @@
   .primary-nav__link:hover {
     color: var(--text-primary);
     background-color: var(--accent-soft);
+  }
+
+  .primary-nav__link[aria-current="location"] {
+    background-color: var(--accent-soft);
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    color: var(--accent-soft-ink);
+    font-weight: 700;
   }
 
   .site-header__actions {
@@ -421,7 +431,7 @@
   }
 
   .site-header__actions .btn--sm:hover {
-    background-color: var(--accent);
+    background-color: var(--accent-hover);
     color: var(--accent-ink);
   }
 
@@ -636,12 +646,12 @@
     gap: 0.85rem;
   }
 
-  /* Engineer Spec Panel (Discord-inspired Frosted Shell + Dark Client Frame) */
+  /* Engineer Spec Panel (Obsidian Charcoal Frame + Razer Green Accents) */
   .spec-panel {
     min-inline-size: 0;
     padding: 0.75rem;
     background-color: var(--bg-glass);
-    border: 1px solid var(--border-strong);
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border-subtle));
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-panel);
   }
@@ -694,8 +704,8 @@
     letter-spacing: 0.05em;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    background-color: rgba(35, 165, 90, 0.22);
-    color: #5ce696;
+    background-color: rgba(68, 214, 44, 0.16);
+    color: #88f176;
   }
 
   .spec-list {
@@ -719,7 +729,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #949ba4;
+    color: #999999;
   }
 
   .spec-list__detail {
@@ -742,9 +752,9 @@
     justify-content: center;
     gap: 0.45rem;
     padding: 0.6rem 0.45rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid #2a2a2a;
     border-radius: 12px;
-    background-color: #2b2d31;
+    background-color: #1c1c1c;
     text-align: center;
   }
 
@@ -1198,10 +1208,10 @@
     background-color: var(--bg-glass);
     background-image: linear-gradient(
       145deg var(--in-oklab),
-      color-mix(in oklab, var(--accent) 22%, transparent),
-      transparent 60%
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 58%
     );
-    border: 1px solid var(--border-strong);
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border-subtle));
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-panel);
   }
@@ -1252,7 +1262,7 @@
     font-family: var(--font-mono);
     font-size: 0.74rem;
     font-weight: 700;
-    color: #949ba4;
+    color: #999999;
     text-transform: uppercase;
   }
 
@@ -1276,9 +1286,9 @@
     min-block-size: 2rem;
     min-inline-size: 4rem;
     padding: 0.2rem 0.7rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid #333333;
     border-radius: 999px;
-    background-color: #2b2d31;
+    background-color: #1c1c1c;
     color: #ffffff;
     font-family: var(--font-mono);
     font-size: 0.74rem;
@@ -1289,6 +1299,7 @@
   .copy-btn:hover {
     background-color: var(--accent);
     border-color: var(--accent);
+    color: var(--accent-ink);
   }
 
   /* Razer-Inspired Charcoal Footer (#222222) with Green Hairline & Wordmark */
@@ -1297,6 +1308,7 @@
     overflow: hidden;
     margin-block-start: auto;
     padding-block-start: 3rem;
+    scroll-snap-align: end;
     padding-block-end: 0;
     background: linear-gradient(180deg var(--in-oklab), #161616 0%, #222222 100%);
     color: #ffffff;
@@ -1362,17 +1374,6 @@
     margin-block-start: 0.5rem;
     transform: translateY(14%);
   }
-
-  .scroll-progress {
-    position: absolute;
-    inset-block-end: -1px;
-    inset-inline: 0;
-    block-size: 2px;
-    background-color: var(--accent);
-    transform-origin: inline-start;
-    scale: 0 1;
-    pointer-events: none;
-  }
 }
 
 @layer motion {
@@ -1416,43 +1417,6 @@
         var(--shadow-panel);
     }
 
-    /* Initial above-the-fold Hero choreography */
-    @keyframes hero-enter {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    [data-block="hero"] .hero-copy {
-      animation: hero-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    [data-block="hero"] .spec-panel {
-      animation: hero-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
-    }
-
-    /* Native Scroll-Driven Progress Bar */
-    @supports (animation-timeline: scroll()) {
-      @keyframes scroll-progress-grow {
-        from {
-          scale: 0 1;
-        }
-        to {
-          scale: 1 1;
-        }
-      }
-
-      .scroll-progress {
-        animation: scroll-progress-grow auto linear both;
-        animation-timeline: scroll(root block);
-      }
-    }
-
     /* Native Scroll-Driven Header Shadow on Scroll */
     @supports ((animation-timeline: scroll()) and (animation-range: 0px 80px)) {
       @keyframes header-elevate {
@@ -1471,75 +1435,48 @@
       }
     }
 
-    /* Native View-Timeline Block & Card Reveals */
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      @keyframes scroll-reveal {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes rule-expand {
-        from {
-          scale: 0.25 1;
-          opacity: 0.4;
-        }
-        to {
-          scale: 1 1;
-          opacity: 1;
-        }
-      }
-
-      @keyframes node-pop {
-        from {
-          scale: 0.5;
-          opacity: 0;
-        }
-        to {
-          scale: 1;
-          opacity: 1;
-        }
-      }
-
-      [data-block]:not([data-block="hero"], [data-block="header"], [data-block="footer"]) .section-heading,
-      [data-block]:not([data-block="hero"], [data-block="header"], [data-block="footer"]) [data-card],
-      [data-block="contact"] .contact-panel {
-        animation: scroll-reveal auto linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 24%;
-      }
-
-      [data-block]:not([data-block="hero"], [data-block="header"], [data-block="footer"]) .section-heading__rule {
-        transform-origin: inline-start;
-        animation: rule-expand auto linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 28%;
-      }
-
-      .timeline-item::before {
-        animation: node-pop auto linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 26%;
-      }
+    /* Seamless Section Fade-In (~1.4s smooth curve) & Fade-Out */
+    [data-block] > .container {
+      transition:
+        opacity 1400ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 1400ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* IntersectionObserver Fallback for browsers without view() timeline */
-    [data-reveal="pending"] {
+    [data-block][data-section-reveal="pending"]:not(:focus-within) > .container {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(20px);
+      pointer-events: none;
+      transition:
+        opacity 700ms ease-out,
+        transform 700ms ease-out;
     }
 
-    [data-reveal="visible"] {
+    [data-block][data-section-reveal="visible"] > .container,
+    [data-block]:focus-within > .container {
       opacity: 1;
       transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    [data-block] .section-heading__rule {
+      transform-origin: inline-start;
       transition:
-        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 1400ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 1400ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-block][data-section-reveal="pending"]:not(:focus-within) .section-heading__rule {
+      transform: scaleX(0.25);
+      opacity: 0.35;
+      transition:
+        transform 700ms ease-out,
+        opacity 700ms ease-out;
+    }
+
+    [data-block][data-section-reveal="visible"] .section-heading__rule,
+    [data-block]:focus-within .section-heading__rule {
+      transform: scaleX(1);
+      opacity: 1;
     }
   }
 }
@@ -1561,7 +1498,8 @@
 @media (forced-colors: active) {
   .btn--primary,
   .filter-btn.is-active,
-  .badge {
+  .badge,
+  .primary-nav__link[aria-current="location"] {
     border: 1px solid ButtonText;
   }
 
