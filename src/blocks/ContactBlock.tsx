@@ -7,14 +7,14 @@ import { handlePointerGlow } from '../utils/pointerGlow';
 export function ContactBlock() {
   const { profile } = RESUME_DATA;
   const { t } = useLanguage();
-  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  async function handleCopy(field: 'email' | 'phone', value: string) {
+  async function handleCopyEmail(value: string) {
     try {
       await navigator.clipboard.writeText(value);
-      setCopiedField(field);
+      setCopiedEmail(true);
     } catch {
-      setCopiedField(null);
+      setCopiedEmail(false);
     }
   }
 
@@ -78,6 +78,30 @@ export function ContactBlock() {
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                 </svg>
               </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn--secondary"
+              >
+                <span>{t.contact.githubCta}</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="btn__icon"
+                  aria-hidden="true"
+                >
+                  <path d="M15 3h6v6" />
+                  <path d="M10 14 21 3" />
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -91,26 +115,10 @@ export function ContactBlock() {
                   </a>
                   <button
                     type="button"
-                    className={`copy-btn${copiedField === 'email' ? ' is-copied' : ''}`}
-                    onClick={() => handleCopy('email', profile.email)}
+                    className={`copy-btn${copiedEmail ? ' is-copied' : ''}`}
+                    onClick={() => handleCopyEmail(profile.email)}
                   >
-                    {copiedField === 'email' ? t.contact.copied : t.contact.copy}
-                  </button>
-                </dd>
-              </div>
-
-              <div className="contact-list__row">
-                <dt className="contact-list__term">{t.contact.labels.phone}</dt>
-                <dd className="contact-list__value">
-                  <a href={profile.phoneHref} className="contact-list__link">
-                    {profile.phone}
-                  </a>
-                  <button
-                    type="button"
-                    className={`copy-btn${copiedField === 'phone' ? ' is-copied' : ''}`}
-                    onClick={() => handleCopy('phone', profile.phone)}
-                  >
-                    {copiedField === 'phone' ? t.contact.copied : t.contact.copy}
+                    {copiedEmail ? t.contact.copied : t.contact.copy}
                   </button>
                 </dd>
               </div>
@@ -133,14 +141,24 @@ export function ContactBlock() {
                   </a>
                 </dd>
               </div>
+
+              <div className="contact-list__row">
+                <dt className="contact-list__term">{t.contact.labels.github}</dt>
+                <dd className="contact-list__value">
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-list__link"
+                  >
+                    {profile.githubDisplay}
+                  </a>
+                </dd>
+              </div>
             </dl>
 
             <p className="visually-hidden" aria-live="polite">
-              {copiedField === 'email'
-                ? t.contact.copiedEmailAnnouncement
-                : copiedField === 'phone'
-                  ? t.contact.copiedPhoneAnnouncement
-                  : ''}
+              {copiedEmail ? t.contact.copiedEmailAnnouncement : ''}
             </p>
           </div>
         </div>

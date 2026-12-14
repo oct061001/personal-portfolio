@@ -22,12 +22,12 @@ export const enTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: 'Backend Engineer',
       location: 'Jakarta, Indonesia',
+      availabilityBadge: 'Open to Backend & Freelance Roles',
       headline: 'I build the backends & APIs apps run on.',
       about:
         "Hi, I'm a Backend Engineer with 2.5 Years of Experience. My experience ranges from dealer management and supply chain platforms to ERP automation and billing, I mostly build with C# (.NET Framework), Go, PHP (Laravel), SQL Server, and PostgreSQL.",
-      primaryCta: 'Send Me an Email',
+      downloadCvCta: 'Download CV',
       secondaryCta: "See What I've Built",
-      linkedinCta: 'LinkedIn',
       portraitAriaLabel: 'Portrait of Octavionus Chandra',
       portraitLabel: 'Photo Placeholder',
       portraitHint: 'Drop your photo here later',
@@ -80,6 +80,7 @@ export const enTranslation: PortfolioTranslation = {
         'A closer look at the backends, database tables, pricing rules, and APIs I built for car dealers, pawn shops, distributors, and support teams.',
       filterGroupAria: 'Filter systems by technology',
       shippedBadge: 'SHIPPED',
+      architectureLabel: 'Architecture Flow',
       stackSuffix: 'stack',
       filters: {
         all: 'All Systems',
@@ -98,6 +99,10 @@ export const enTranslation: PortfolioTranslation = {
           categoryLabel: 'C# / .NET',
           summary:
             'Web backends and SQL Server databases built in C# and .NET Framework for two large automotive platforms: Toyota Dealer Management System and MPM (Honda) Supply Chain Management.',
+          metrics: [
+            { value: '>80%', label: 'Test coverage across 10 modules' },
+            { value: '-10ms', label: 'Faster avg API response time' },
+          ],
           deliverables: [
             {
               label: 'Web Backends',
@@ -133,6 +138,7 @@ export const enTranslation: PortfolioTranslation = {
           categoryLabel: 'PHP / Laravel',
           summary:
             'Internal PHP (Laravel) web backends, an automatic damage-based pricing flow, and REST APIs powering both branch web dashboards and mobile patrol apps.',
+          metrics: [{ value: '20+', label: 'Branches relying on the system' }],
           deliverables: [
             {
               label: 'Inventory & Patrol',
@@ -168,6 +174,7 @@ export const enTranslation: PortfolioTranslation = {
           categoryLabel: 'Go',
           summary:
             'Go backend APIs and internal desktop tools built to run Employee Self-Service, Sari Tirta Indonesia’s ERP contract billing, and automated stock and attendance syncing.',
+          metrics: [{ value: '~10 hrs/wk', label: 'Manual work saved' }],
           deliverables: [
             {
               label: 'ESS & ERP APIs',
@@ -384,19 +391,20 @@ export const enTranslation: PortfolioTranslation = {
         'Need help building an API, cleaning up a database, wiring up an ERP workflow, or fixing a stubborn backend? Drop me a message.',
       emailCta: 'Email Me',
       linkedinCta: 'LinkedIn',
+      githubCta: 'GitHub',
       labels: {
         email: 'Email',
-        phone: 'Phone',
         location: 'Location',
         linkedin: 'LinkedIn',
+        github: 'GitHub',
       },
       locationValue: 'Jakarta, Indonesia',
       copy: 'Copy',
       copied: 'Copied',
       copiedEmailAnnouncement: 'Email address copied to clipboard.',
-      copiedPhoneAnnouncement: 'Phone number copied to clipboard.',
     },
     footer: {
       dinoAlt: 'Google Chrome offline dinosaur runner animation',
+      rights: 'All rights reserved.',
     },
 };

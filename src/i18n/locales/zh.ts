@@ -22,12 +22,12 @@ export const zhTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: '后端工程师',
       location: '印度尼西亚 · 雅加达',
+      availabilityBadge: '可接后端全职与自由职业项目',
       headline: '专注于构建应用背后的稳定后端与 API。',
       about:
         '你好，我是一名拥有 2.5 年经验的后端工程师。过往项目涵盖经销商管理、供应链平台到 ERP 自动化与合同计费，主要使用 C# (.NET Framework)、Go、PHP (Laravel)、SQL Server 和 PostgreSQL 进行开发。',
-      primaryCta: '发送邮件',
+      downloadCvCta: '下载简历',
       secondaryCta: '查看项目成果',
-      linkedinCta: 'LinkedIn',
       portraitAriaLabel: 'Octavionus Chandra 的个人照片',
       portraitLabel: '照片预留位',
       portraitHint: '稍后可在此放入个人照片',
@@ -79,6 +79,7 @@ export const zhTranslation: PortfolioTranslation = {
         '详细介绍我为汽车经销商、典当门店、分销企业和客服团队搭建的后端、数据库表、算价规则和 API。',
       filterGroupAria: '按技术筛选系统',
       shippedBadge: '已上线',
+      architectureLabel: '系统架构流',
       stackSuffix: '技术栈',
       filters: {
         all: '全部系统',
@@ -97,6 +98,10 @@ export const zhTranslation: PortfolioTranslation = {
           categoryLabel: 'C# / .NET',
           summary:
             '用 C# (.NET Framework) 和 SQL Server 为两大汽车业务平台（Toyota 经销商管理系统和 MPM Honda 供应链管理系统）打造的 Web 后端。',
+          metrics: [
+            { value: '>80%', label: '10 个模块测试覆盖率' },
+            { value: '-10ms', label: 'API 平均响应耗时缩短' },
+          ],
           deliverables: [
             {
               label: 'Web 后端开发',
@@ -132,6 +137,7 @@ export const zhTranslation: PortfolioTranslation = {
           categoryLabel: 'PHP / Laravel',
           summary:
             '基于 PHP (Laravel) 的内部 Web 后台、按损坏情况自动算价的功能，以及供门店网页和手机巡检 App 调用的 REST API。',
+          metrics: [{ value: '20+', label: '门店依赖该系统运行' }],
           deliverables: [
             {
               label: '退库与门店巡检',
@@ -167,6 +173,7 @@ export const zhTranslation: PortfolioTranslation = {
           categoryLabel: 'Go',
           summary:
             '用 Go 开发的 Web API 和内部桌面小工具，负责驱动员工自助应用、Sari Tirta Indonesia 的 ERP 合同算账，以及库存与考勤自动同步。',
+          metrics: [{ value: '~10 小时/周', label: '节省人工工时' }],
           deliverables: [
             {
               label: '员工自助与 ERP 接口',
@@ -373,19 +380,20 @@ export const zhTranslation: PortfolioTranslation = {
         '无论是搭建新 API、梳理数据库架构、打通 ERP 流程，还是排查难缠的后端 Bug，都欢迎直接联系我。',
       emailCta: '发送邮件',
       linkedinCta: 'LinkedIn',
+      githubCta: 'GitHub',
       labels: {
         email: '邮箱',
-        phone: '电话',
         location: '所在地',
         linkedin: 'LinkedIn',
+        github: 'GitHub',
       },
       locationValue: '印度尼西亚 · 雅加达',
       copy: '复制',
       copied: '已复制',
       copiedEmailAnnouncement: '邮箱地址已复制到剪贴板。',
-      copiedPhoneAnnouncement: '电话号码已复制到剪贴板。',
     },
     footer: {
       dinoAlt: 'Google Chrome 离线小恐龙奔跑动画',
+      rights: '保留所有权利。',
     },
 };

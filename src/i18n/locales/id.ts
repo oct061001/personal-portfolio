@@ -22,12 +22,12 @@ export const idTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: 'Backend Engineer',
       location: 'Jakarta, Indonesia',
+      availabilityBadge: 'Terbuka untuk Peran Backend & Freelance',
       headline: 'Saya membangun backend & API di balik aplikasi.',
       about:
         'Halo, saya Backend Engineer dengan 2,5 tahun pengalaman. Pengalaman saya mencakup platform manajemen dealer, supply chain, hingga otomasi ERP dan penagihan. Sehari-hari saya banyak membangun dengan C# (.NET Framework), Go, PHP (Laravel), SQL Server, dan PostgreSQL.',
-      primaryCta: 'Kirim Email',
+      downloadCvCta: 'Unduh CV',
       secondaryCta: 'Lihat Hasil Kerja',
-      linkedinCta: 'LinkedIn',
       portraitAriaLabel: 'Foto profil Octavionus Chandra',
       portraitLabel: 'Placeholder Foto',
       portraitHint: 'Pasang foto Anda di sini nanti',
@@ -80,6 +80,7 @@ export const idTranslation: PortfolioTranslation = {
         'Penjelasan lebih detail soal backend, struktur database, hitungan harga, dan API yang saya buat untuk dealer mobil, pegadaian, distribusi, dan tim support.',
       filterGroupAria: 'Filter sistem berdasarkan teknologi',
       shippedBadge: 'DIRILIS',
+      architectureLabel: 'Alur Arsitektur',
       stackSuffix: 'stack',
       filters: {
         all: 'Semua Sistem',
@@ -98,6 +99,10 @@ export const idTranslation: PortfolioTranslation = {
           categoryLabel: 'C# / .NET',
           summary:
             'Backend web C# (.NET Framework) dan database SQL Server untuk dua platform besar di dunia otomotif: Toyota Dealer Management System dan MPM (Honda) Supply Chain Management.',
+          metrics: [
+            { value: '>80%', label: 'Cakupan tes di 10 modul' },
+            { value: '-10ms', label: 'Rata-rata respons API lebih cepat' },
+          ],
           deliverables: [
             {
               label: 'Backend Web',
@@ -133,6 +138,7 @@ export const idTranslation: PortfolioTranslation = {
           categoryLabel: 'PHP / Laravel',
           summary:
             'Backend web internal PHP (Laravel), hitungan harga otomatis berdasarkan kerusakan barang, dan REST API yang dipakai dashboard web serta aplikasi patroli mobile.',
+          metrics: [{ value: '20+', label: 'Cabang bergantung pada sistem' }],
           deliverables: [
             {
               label: 'Stok & Patroli Cabang',
@@ -168,6 +174,7 @@ export const idTranslation: PortfolioTranslation = {
           categoryLabel: 'Go',
           summary:
             'API backend Go dan utilitas desktop internal untuk menjalankan aplikasi Employee Self-Service, penagihan kontrak ERP Sari Tirta Indonesia, serta sinkronisasi stok dan absensi otomatis.',
+          metrics: [{ value: '~10 jam/mgg', label: 'Jam kerja manual dihemat' }],
           deliverables: [
             {
               label: 'API ESS & ERP',
@@ -384,19 +391,20 @@ export const idTranslation: PortfolioTranslation = {
         'Butuh bantuan membuat API, merapikan database, menghubungkan alur ERP, atau membereskan backend yang bermasalah? Kirim pesan saja.',
       emailCta: 'Email Saya',
       linkedinCta: 'LinkedIn',
+      githubCta: 'GitHub',
       labels: {
         email: 'Email',
-        phone: 'Telepon',
         location: 'Lokasi',
         linkedin: 'LinkedIn',
+        github: 'GitHub',
       },
       locationValue: 'Jakarta, Indonesia',
       copy: 'Salin',
       copied: 'Tersalin',
       copiedEmailAnnouncement: 'Alamat email disalin ke papan klip.',
-      copiedPhoneAnnouncement: 'Nomor telepon disalin ke papan klip.',
     },
     footer: {
       dinoAlt: 'Animasi dinosaurus lari offline Google Chrome',
+      rights: 'Hak cipta dilindungi.',
     },
 };

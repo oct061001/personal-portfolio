@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { RESUME_DATA } from '../data/resume';
 import { useLanguage } from '../i18n/LanguageContext';
 
 type ColorScheme = 'light' | 'dark';
@@ -55,22 +56,30 @@ export function FooterBlock() {
     };
   }, [scheme]);
 
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="site-footer" data-block="footer">
-      <div className="container site-footer__dino-stage">
-        {gifSrc ? (
-          <img
-            src={gifSrc}
-            alt={t.footer.dinoAlt}
-            width={560}
-            height={92}
-            loading="lazy"
-            decoding="async"
-            className="site-footer__dino-gif"
-          />
-        ) : (
-          <div className="site-footer__dino-placeholder" aria-hidden="true" />
-        )}
+      <div className="container site-footer__inner">
+        <div className="site-footer__dino-stage">
+          {gifSrc ? (
+            <img
+              src={gifSrc}
+              alt={t.footer.dinoAlt}
+              width={560}
+              height={92}
+              loading="lazy"
+              decoding="async"
+              className="site-footer__dino-gif"
+            />
+          ) : (
+            <div className="site-footer__dino-placeholder" aria-hidden="true" />
+          )}
+        </div>
+
+        <p className="site-footer__copyright">
+          © {currentYear} {RESUME_DATA.profile.name}. {t.footer.rights}
+        </p>
       </div>
     </footer>
   );

@@ -70,12 +70,12 @@ export const RESUME_DATA = {
     role: 'Backend Engineer',
     freelanceHeadline: 'I build the backends & APIs apps run on.',
     location: 'Jakarta, Indonesia',
-    phone: '+62 878-7583-2825',
-    phoneHref: 'tel:+6287875832825',
     email: 'octavionus.chandra@gmail.com',
     emailHref: 'mailto:octavionus.chandra@gmail.com',
     linkedinDisplay: 'linkedin.com/in/octavionus-chandra-714283223',
     linkedinUrl: 'https://www.linkedin.com/in/octavionus-chandra-714283223',
+    githubDisplay: 'github.com/oct061001',
+    githubUrl: 'https://github.com/oct061001',
   },
   skills: [
     {

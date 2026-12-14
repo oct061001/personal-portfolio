@@ -22,12 +22,12 @@ export const jaTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: 'バックエンドエンジニア',
       location: 'インドネシア・ジャカルタ',
+      availabilityBadge: 'バックエンド・業務委託のご相談可',
       headline: 'アプリを支えるバックエンドと API をつくります。',
       about:
         'はじめまして、実務経験2.5年のバックエンドエンジニアです。自動車ディーラー管理やサプライチェーン基盤、ERP自動化・請求処理まで幅広く手がけ、主に C# (.NET Framework)、Go、PHP (Laravel)、SQL Server、PostgreSQL で開発しています。',
-      primaryCta: 'メールを送る',
+      downloadCvCta: 'CV をダウンロード',
       secondaryCta: 'つくったものを見る',
-      linkedinCta: 'LinkedIn',
       portraitAriaLabel: 'Octavionus Chandra のプロフィール写真',
       portraitLabel: '写真プレースホルダー',
       portraitHint: 'あとで写真をここに配置します',
@@ -80,6 +80,7 @@ export const jaTranslation: PortfolioTranslation = {
         '自動車ディーラー、質屋・リテール金融、流通、サポート現場向けに開発したバックエンド、テーブル設計、価格ルール、API の詳しい内容です。',
       filterGroupAria: '技術別にシステムを絞り込む',
       shippedBadge: '稼働中',
+      architectureLabel: 'アーキテクチャ構成',
       stackSuffix: 'の技術スタック',
       filters: {
         all: 'すべて',
@@ -98,6 +99,10 @@ export const jaTranslation: PortfolioTranslation = {
           categoryLabel: 'C# / .NET',
           summary:
             'Toyota ディーラー管理システムと MPM (Honda) サプライチェーン管理という 2 つの大きな自動車向け基盤を支える C# (.NET Framework) Web バックエンドと SQL Server データベース。',
+          metrics: [
+            { value: '>80%', label: '10モジュールでのテスト網羅率' },
+            { value: '-10ms', label: 'API 平均レスポンス時間を短縮' },
+          ],
           deliverables: [
             {
               label: 'Web バックエンド',
@@ -133,6 +138,7 @@ export const jaTranslation: PortfolioTranslation = {
           categoryLabel: 'PHP / Laravel',
           summary:
             'PHP (Laravel) で組んだ社内 Web バックエンド、傷みに応じた自動価格計算ロジック、店舗向け Web 画面とモバイル巡回アプリの両方で使う REST API。',
+          metrics: [{ value: '20+', label: 'システムを利用する店舗数' }],
           deliverables: [
             {
               label: '在庫返却と店舗巡回',
@@ -168,6 +174,7 @@ export const jaTranslation: PortfolioTranslation = {
           categoryLabel: 'Go',
           summary:
             '従業員セルフサービスアプリ、Sari Tirta Indonesia の ERP 契約請求、在庫・勤怠の自動同期を動かす Go バックエンド API と社内デスクトップツール。',
+          metrics: [{ value: '約10時間/週', label: '手作業の工数削減' }],
           deliverables: [
             {
               label: 'ESS・ERP API',
@@ -384,19 +391,20 @@ export const jaTranslation: PortfolioTranslation = {
         'API の新規構築、データベース整理、ERP 業務連携、なかなか直らないバックエンドの不調など、ぜひお気軽にご連絡ください。',
       emailCta: 'メールする',
       linkedinCta: 'LinkedIn',
+      githubCta: 'GitHub',
       labels: {
         email: 'メール',
-        phone: '電話',
         location: '拠点',
         linkedin: 'LinkedIn',
+        github: 'GitHub',
       },
       locationValue: 'インドネシア・ジャカルタ',
       copy: 'コピー',
       copied: 'コピー済み',
       copiedEmailAnnouncement: 'メールアドレスをクリップボードにコピーしました。',
-      copiedPhoneAnnouncement: '電話番号をクリップボードにコピーしました。',
     },
     footer: {
       dinoAlt: 'Google Chrome オフライン恐竜ランナーアニメーション',
+      rights: 'All rights reserved.',
     },
 };

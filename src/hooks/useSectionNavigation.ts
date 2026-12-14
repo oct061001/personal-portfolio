@@ -78,19 +78,11 @@ export function useSectionNavigation() {
       activeRef.current = id;
       setActiveSection(id);
 
-      // Reveal destination immediately while dimming unrelated sections cleanly for transition.
+      // Reveal destination immediately without blanking already-visited sections.
       if (!prefersReducedMotion) {
         visibleIdsRef.current.add(id);
-        for (const sectionId of SECTION_IDS) {
-          const el = document.getElementById(sectionId);
-          if (!el) continue;
-          if (sectionId === id) {
-            el.setAttribute('data-section-reveal', 'visible');
-          } else if (durationMs > 0) {
-            visibleIdsRef.current.delete(sectionId);
-            el.setAttribute('data-section-reveal', 'pending');
-          }
-        }
+        const destEl = document.getElementById(id);
+        destEl?.setAttribute('data-section-reveal', 'visible');
       }
 
       if (durationMs === 0) {
@@ -142,6 +134,14 @@ export function useSectionNavigation() {
     const getHeaderOffset = () => headerEl?.getBoundingClientRect().bottom ?? 72;
 
     const resolveActiveNavSection = (): SectionId => {
+      const vh = window.innerHeight;
+      const doc = document.documentElement;
+
+      if (!scrollAnimRef.current && window.scrollY <= 16) {
+        navLockRef.current = null;
+        return 'hero';
+      }
+
       const lock = navLockRef.current;
       if (lock) {
         if (performance.now() < lock.expiresAt) {
@@ -150,10 +150,7 @@ export function useSectionNavigation() {
         navLockRef.current = null;
       }
 
-      const vh = window.innerHeight;
-      const doc = document.documentElement;
-
-      if (window.scrollY <= 8) {
+      if (window.scrollY <= 16) {
         return 'hero';
       }
 
@@ -192,10 +189,8 @@ export function useSectionNavigation() {
     const syncReveals = () => {
       const enabled = motionQuery.matches;
       const vh = window.innerHeight;
-      const enterTop = vh * 0.78;
-      const enterBottom = vh * 0.22;
-      const exitTop = vh * 0.14;
-      const exitBottom = vh * 0.86;
+      const enterTop = vh * 0.92;
+      const enterBottom = vh * 0.08;
       const atPageBottom =
         window.scrollY + vh >= document.documentElement.scrollHeight - 24;
       const lockedId = navLockRef.current?.id ?? null;
@@ -206,31 +201,16 @@ export function useSectionNavigation() {
           continue;
         }
 
-        if (lockedId) {
-          if (section.id === lockedId) {
-            visibleIdsRef.current.add(section.id);
-          }
-          section.setAttribute(
-            'data-section-reveal',
-            visibleIdsRef.current.has(section.id) ? 'visible' : 'pending',
-          );
-          continue;
+        if (lockedId === section.id) {
+          visibleIdsRef.current.add(section.id);
         }
 
         if (atPageBottom && section.id === sections[sections.length - 1].id) {
           visibleIdsRef.current.add(section.id);
-          section.setAttribute('data-section-reveal', 'visible');
-          continue;
         }
 
-        const rect = section.getBoundingClientRect();
-        const isCurrentlyVisible = visibleIdsRef.current.has(section.id);
-
-        if (isCurrentlyVisible) {
-          if (rect.bottom <= exitTop || rect.top >= exitBottom) {
-            visibleIdsRef.current.delete(section.id);
-          }
-        } else {
+        if (!visibleIdsRef.current.has(section.id)) {
+          const rect = section.getBoundingClientRect();
           if (rect.top <= enterTop && rect.bottom >= enterBottom) {
             visibleIdsRef.current.add(section.id);
           }

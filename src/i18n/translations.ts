@@ -50,6 +50,11 @@ export interface SystemSpecPoint {
   detail: string;
 }
 
+export interface SystemMetric {
+  value: string;
+  label: string;
+}
+
 export interface SystemTranslation {
   id: SystemCaseStudy['id'];
   title: string;
@@ -58,6 +63,7 @@ export interface SystemTranslation {
   category: SystemCaseStudy['category'];
   categoryLabel: string;
   summary: string;
+  metrics?: SystemMetric[];
   deliverables: SystemSpecPoint[];
   stack: string[];
 }
@@ -84,11 +90,11 @@ export interface PortfolioTranslation {
   hero: {
     eyebrowRole: string;
     location: string;
+    availabilityBadge: string;
     headline: string;
     about: string;
-    primaryCta: string;
+    downloadCvCta: string;
     secondaryCta: string;
-    linkedinCta: string;
     portraitAriaLabel: string;
     portraitLabel: string;
     portraitHint: string;
@@ -106,6 +112,7 @@ export interface PortfolioTranslation {
     description: string;
     filterGroupAria: string;
     shippedBadge: string;
+    architectureLabel: string;
     stackSuffix: string;
     filters: Record<'all' | SystemCaseStudy['category'], string>;
     items: SystemTranslation[];
@@ -133,20 +140,21 @@ export interface PortfolioTranslation {
     description: string;
     emailCta: string;
     linkedinCta: string;
+    githubCta: string;
     labels: {
       email: string;
-      phone: string;
       location: string;
       linkedin: string;
+      github: string;
     };
     locationValue: string;
     copy: string;
     copied: string;
     copiedEmailAnnouncement: string;
-    copiedPhoneAnnouncement: string;
   };
   footer: {
     dinoAlt: string;
+    rights: string;
   };
 }
 
