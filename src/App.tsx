@@ -4,30 +4,31 @@ import { ServicesBlock } from './blocks/ServicesBlock';
 import { SystemsBlock } from './blocks/SystemsBlock';
 import { ExperienceBlock } from './blocks/ExperienceBlock';
 import { SkillsBlock } from './blocks/SkillsBlock';
-import { CredentialsBlock } from './blocks/CredentialsBlock';
 import { ContactBlock } from './blocks/ContactBlock';
 import { FooterBlock } from './blocks/FooterBlock';
 import { useSectionNavigation } from './hooks/useSectionNavigation';
+import { LanguageProvider } from './i18n/LanguageContext';
 
 export function App() {
-  const { activeSection, lockNavTarget } = useSectionNavigation();
+  const { activeSection, navigateToSection } = useSectionNavigation();
 
   return (
-    <div className="portfolio-shell">
-      <HeaderBlock activeSection={activeSection} onNavigate={lockNavTarget} />
+    <LanguageProvider>
+      <div className="portfolio-shell">
+        <HeaderBlock activeSection={activeSection} onNavigate={navigateToSection} />
 
-      <main id="main-content" tabIndex={-1}>
-        <HeroBlock />
-        <ServicesBlock />
-        <SystemsBlock />
-        <ExperienceBlock />
-        <SkillsBlock />
-        <CredentialsBlock />
-        <ContactBlock />
-      </main>
+        <main id="main-content" tabIndex={-1}>
+          <HeroBlock onNavigate={navigateToSection} />
+          <ServicesBlock />
+          <SystemsBlock />
+          <ExperienceBlock />
+          <SkillsBlock />
+          <ContactBlock />
+        </main>
 
-      <FooterBlock />
-    </div>
+        <FooterBlock />
+      </div>
+    </LanguageProvider>
   );
 }
 

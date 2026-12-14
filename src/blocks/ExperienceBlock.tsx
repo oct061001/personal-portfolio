@@ -1,7 +1,10 @@
 import { SectionHeading } from '../components/SectionHeading';
-import { RESUME_DATA } from '../data/resume';
+import { useLanguage } from '../i18n/LanguageContext';
+import { handlePointerGlow } from '../utils/pointerGlow';
 
 export function ExperienceBlock() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="experience"
@@ -12,18 +15,27 @@ export function ExperienceBlock() {
       <div className="container">
         <SectionHeading
           id="experience-heading"
-          index="03 / EXPERIENCE"
-          title="Where I&apos;ve Worked"
-          description="My journey so far—building backends, hunting down tricky bugs, and keeping real business systems humming."
+          index={t.experience.index}
+          title={t.experience.title}
+          description={t.experience.description}
         />
 
         <ol className="timeline-list">
-          {RESUME_DATA.experiences.map((item) => (
-            <li key={item.id} className="timeline-item" data-card={item.id}>
+          {t.experience.items.map((item, idx) => (
+            <li
+              key={item.id}
+              className={`timeline-item spotlight-card${idx === 0 ? ' timeline-item--latest' : ''}`}
+              data-card={item.id}
+              onPointerMove={handlePointerGlow}
+            >
               <div className="timeline-item__aside">
-                <p className="timeline-item__period">{item.period}</p>
+                <div className="timeline-item__period-row">
+                  <p className="timeline-item__period">{item.period}</p>
+                  <span className="timeline-item__duration">{item.duration}</span>
+                </div>
                 <p className="timeline-item__company">{item.company}</p>
-                <ul className="tag-list" aria-label={`${item.role} focus`}>
+                <p className="timeline-item__domain">{item.domain}</p>
+                <ul className="tag-list" aria-label={`${item.role} ${t.experience.focusSuffix}`}>
                   {item.stack.map((tech) => (
                     <li key={tech} className="tag">
                       {tech}
@@ -33,18 +45,19 @@ export function ExperienceBlock() {
               </div>
 
               <div className="timeline-item__content">
-                <h3 className="timeline-item__role">{item.role}</h3>
+                <div className="timeline-item__header">
+                  <h3 className="timeline-item__role">{item.role}</h3>
+                  <span className="timeline-item__step" aria-hidden="true">
+                    {String(t.experience.items.length - idx).padStart(2, '0')}
+                  </span>
+                </div>
                 <ul className="bullet-list">
                   {item.highlights.map((highlight) => (
                     <li key={highlight.summary}>
-                      <span>{highlight.summary}</span>
-                      {highlight.subItems ? (
-                        <ul className="sub-bullet-list">
-                          {highlight.subItems.map((sub) => (
-                            <li key={sub}>{sub}</li>
-                          ))}
-                        </ul>
-                      ) : null}
+                      <span>
+                        <strong className="bullet-list__lead">{highlight.lead}:</strong>{' '}
+                        {highlight.summary}
+                      </span>
                     </li>
                   ))}
                 </ul>

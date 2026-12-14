@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 type ColorScheme = 'light' | 'dark';
 
@@ -71,13 +72,30 @@ export function ThemeToggle() {
     syncMetaColorScheme(nextOverride);
   }
 
-  const nextLabel = effectiveScheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  return (
+    <ThemeToggleButton
+      effectiveScheme={effectiveScheme}
+      onToggle={handleToggle}
+    />
+  );
+}
+
+function ThemeToggleButton({
+  effectiveScheme,
+  onToggle,
+}: {
+  effectiveScheme: ColorScheme;
+  onToggle: () => void;
+}) {
+  const { t } = useLanguage();
+  const nextLabel =
+    effectiveScheme === 'dark' ? t.header.themeSwitchToLight : t.header.themeSwitchToDark;
 
   return (
     <button
       type="button"
       className="theme-toggle"
-      onClick={handleToggle}
+      onClick={onToggle}
       aria-label={nextLabel}
       aria-pressed={effectiveScheme === 'dark'}
     >

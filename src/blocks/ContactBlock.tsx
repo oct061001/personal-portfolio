@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { RESUME_DATA } from '../data/resume';
+import { useLanguage } from '../i18n/LanguageContext';
+import { handlePointerGlow } from '../utils/pointerGlow';
 
 export function ContactBlock() {
   const { profile } = RESUME_DATA;
+  const { t } = useLanguage();
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
   async function handleCopy(field: 'email' | 'phone', value: string) {
@@ -23,26 +26,57 @@ export function ContactBlock() {
       aria-labelledby="contact-heading"
     >
       <div className="container">
-        <div className="contact-panel">
+        <div className="contact-panel spotlight-card" onPointerMove={handlePointerGlow}>
           <div className="contact-panel__intro">
             <SectionHeading
               id="contact-heading"
-              index="06 / CONTACT"
-              title="Got a Backend Project in Mind?"
-              description="Need help building an API, cleaning up a database, wiring up an ERP workflow, or fixing a stubborn backend? Drop me a message."
+              index={t.contact.index}
+              title={t.contact.title}
+              description={t.contact.description}
             />
 
             <div className="contact-panel__actions">
               <a href={profile.emailHref} className="btn btn--primary">
-                Email Me
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="btn__icon"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>{t.contact.emailCta}</span>
               </a>
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn--secondary"
+                className="btn btn--secondary btn--linkedin"
               >
-                LinkedIn
+                <span>{t.contact.linkedinCta}</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="btn__icon"
+                  aria-hidden="true"
+                >
+                  <path d="M15 3h6v6" />
+                  <path d="M10 14 21 3" />
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
               </a>
             </div>
           </div>
@@ -50,42 +84,51 @@ export function ContactBlock() {
           <div className="contact-channels">
             <dl className="contact-list">
               <div className="contact-list__row">
-                <dt className="contact-list__term">Email</dt>
+                <dt className="contact-list__term">{t.contact.labels.email}</dt>
                 <dd className="contact-list__value">
-                  <a href={profile.emailHref}>{profile.email}</a>
+                  <a href={profile.emailHref} className="contact-list__link">
+                    {profile.email}
+                  </a>
                   <button
                     type="button"
-                    className="copy-btn"
+                    className={`copy-btn${copiedField === 'email' ? ' is-copied' : ''}`}
                     onClick={() => handleCopy('email', profile.email)}
                   >
-                    {copiedField === 'email' ? 'Copied' : 'Copy'}
+                    {copiedField === 'email' ? t.contact.copied : t.contact.copy}
                   </button>
                 </dd>
               </div>
 
               <div className="contact-list__row">
-                <dt className="contact-list__term">Phone</dt>
+                <dt className="contact-list__term">{t.contact.labels.phone}</dt>
                 <dd className="contact-list__value">
-                  <a href={profile.phoneHref}>{profile.phone}</a>
+                  <a href={profile.phoneHref} className="contact-list__link">
+                    {profile.phone}
+                  </a>
                   <button
                     type="button"
-                    className="copy-btn"
+                    className={`copy-btn${copiedField === 'phone' ? ' is-copied' : ''}`}
                     onClick={() => handleCopy('phone', profile.phone)}
                   >
-                    {copiedField === 'phone' ? 'Copied' : 'Copy'}
+                    {copiedField === 'phone' ? t.contact.copied : t.contact.copy}
                   </button>
                 </dd>
               </div>
 
               <div className="contact-list__row">
-                <dt className="contact-list__term">Location</dt>
-                <dd className="contact-list__value">{profile.location}</dd>
+                <dt className="contact-list__term">{t.contact.labels.location}</dt>
+                <dd className="contact-list__value">{t.contact.locationValue}</dd>
               </div>
 
               <div className="contact-list__row">
-                <dt className="contact-list__term">LinkedIn</dt>
+                <dt className="contact-list__term">{t.contact.labels.linkedin}</dt>
                 <dd className="contact-list__value">
-                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-list__link"
+                  >
                     {profile.linkedinDisplay}
                   </a>
                 </dd>
@@ -94,9 +137,9 @@ export function ContactBlock() {
 
             <p className="visually-hidden" aria-live="polite">
               {copiedField === 'email'
-                ? 'Email address copied to clipboard.'
+                ? t.contact.copiedEmailAnnouncement
                 : copiedField === 'phone'
-                  ? 'Phone number copied to clipboard.'
+                  ? t.contact.copiedPhoneAnnouncement
                   : ''}
             </p>
           </div>

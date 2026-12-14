@@ -1,33 +1,76 @@
-import { RESUME_DATA } from '../data/resume';
+import { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+
+type ColorScheme = 'light' | 'dark';
+
+function resolveEffectiveScheme(): ColorScheme {
+  if (typeof document === 'undefined') return 'dark';
+  const metaContent = document
+    .querySelector('meta[name="color-scheme"]')
+    ?.getAttribute('content');
+  if (metaContent === 'light' || metaContent === 'dark') {
+    return metaContent;
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export function FooterBlock() {
-  const { profile } = RESUME_DATA;
+  const { t } = useLanguage();
+  const [scheme, setScheme] = useState<ColorScheme>(() => resolveEffectiveScheme());
+  const [gifSrc, setGifSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sync = () => setScheme(resolveEffectiveScheme());
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const metaEl = document.querySelector('meta[name="color-scheme"]');
+
+    const observer =
+      metaEl && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(sync)
+        : null;
+    if (metaEl && observer) {
+      observer.observe(metaEl, { attributes: true, attributeFilter: ['content'] });
+    }
+
+    media.addEventListener('change', sync);
+    return () => {
+      observer?.disconnect();
+      media.removeEventListener('change', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loader =
+      scheme === 'dark'
+        ? import('../assets/dino-dark.gif')
+        : import('../assets/dino-light.gif');
+
+    loader.then((mod) => {
+      if (!cancelled) setGifSrc(mod.default);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [scheme]);
 
   return (
     <footer className="site-footer" data-block="footer">
-      <div className="container site-footer__inner">
-        <div className="site-footer__brand">
-          <p className="site-footer__title">{profile.name}</p>
-          <p className="site-footer__copy">
-            {profile.role} · {profile.location}
-          </p>
-        </div>
-
-        <nav className="site-footer__links" aria-label="Footer">
-          <a href="#services">Services</a>
-          <a href="#systems">Systems</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <p className="site-footer__note">
-          Built with React · Made for backend work
-        </p>
-      </div>
-
-      <div className="site-footer__wordmark" aria-hidden="true">
-        OCTAVIONUS
+      <div className="container site-footer__dino-stage">
+        {gifSrc ? (
+          <img
+            src={gifSrc}
+            alt={t.footer.dinoAlt}
+            width={560}
+            height={92}
+            loading="lazy"
+            decoding="async"
+            className="site-footer__dino-gif"
+          />
+        ) : (
+          <div className="site-footer__dino-placeholder" aria-hidden="true" />
+        )}
       </div>
     </footer>
   );
