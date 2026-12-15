@@ -21,27 +21,25 @@ const SCROLL_KEYS = new Set([
   ' ',
 ]);
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
 type SectionRevealState = 'visible' | 'exited-above' | 'exited-below';
 
 export function useSectionNavigation() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const activeRef = useRef<SectionId>('hero');
   const revealStateRef = useRef<Map<string, SectionRevealState>>(new Map([['hero', 'visible']]));
-  const scrollAnimRef = useRef<{ rafId: number } | null>(null);
   const navLockRef = useRef<{
     id: SectionId;
+    fromId: SectionId;
     expiresAt: number;
+    timeoutId: number;
   } | null>(null);
 
-  const stopScrollAnimation = useCallback(() => {
-    if (scrollAnimRef.current) {
-      window.cancelAnimationFrame(scrollAnimRef.current.rafId);
-      scrollAnimRef.current = null;
+  const clearNavLock = useCallback(() => {
+    if (navLockRef.current) {
+      window.clearTimeout(navLockRef.current.timeoutId);
+      navLockRef.current = null;
     }
+    document.documentElement.removeAttribute('data-nav-scrolling');
   }, []);
 
   const navigateToSection = useCallback(
@@ -56,7 +54,8 @@ export function useSectionNavigation() {
         window.history.pushState(null, '', targetHash);
       }
 
-      stopScrollAnimation();
+      const fromId = activeRef.current;
+      clearNavLock();
 
       const headerEl = document.querySelector<HTMLElement>('.site-header');
       const headerOffset = headerEl?.getBoundingClientRect().bottom ?? 72;
@@ -69,13 +68,8 @@ export function useSectionNavigation() {
         destinationY = Math.max(0, Math.min(maxScroll, rawTop));
       }
 
-      const startY = window.scrollY;
-      const deltaY = destinationY - startY;
+      const deltaY = destinationY - window.scrollY;
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const durationMs =
-        prefersReducedMotion || Math.abs(deltaY) < 2
-          ? 0
-          : Math.round(Math.min(820, Math.max(440, 320 + Math.abs(deltaY) * 0.14)));
 
       activeRef.current = id;
       setActiveSection(id);
@@ -87,40 +81,29 @@ export function useSectionNavigation() {
         destEl?.setAttribute('data-section-reveal', 'visible');
       }
 
-      if (durationMs === 0) {
-        navLockRef.current = null;
+      if (prefersReducedMotion || Math.abs(deltaY) < 2) {
         window.scrollTo({ top: destinationY, behavior: 'auto' });
         return;
       }
 
+      document.documentElement.setAttribute('data-nav-scrolling', 'true');
+      const timeoutId = window.setTimeout(() => {
+        clearNavLock();
+      }, 1800);
+
       navLockRef.current = {
         id,
-        expiresAt: performance.now() + durationMs + 140,
+        fromId,
+        expiresAt: performance.now() + 1800,
+        timeoutId,
       };
 
-      const startedAt = performance.now();
-
-      const step = (now: number) => {
-        const elapsed = now - startedAt;
-        const progress = Math.min(1, elapsed / durationMs);
-        const eased = easeInOutCubic(progress);
-
-        window.scrollTo({
-          top: startY + deltaY * eased,
-          behavior: 'instant' as ScrollBehavior,
-        });
-
-        if (progress < 1) {
-          scrollAnimRef.current = { rafId: window.requestAnimationFrame(step) };
-        } else {
-          scrollAnimRef.current = null;
-          navLockRef.current = null;
-        }
-      };
-
-      scrollAnimRef.current = { rafId: window.requestAnimationFrame(step) };
+      window.scrollTo({
+        top: destinationY,
+        behavior: 'smooth',
+      });
     },
-    [stopScrollAnimation],
+    [clearNavLock],
   );
 
   useEffect(() => {
@@ -139,8 +122,7 @@ export function useSectionNavigation() {
       const vh = window.innerHeight;
       const doc = document.documentElement;
 
-      if (!scrollAnimRef.current && window.scrollY <= 16) {
-        navLockRef.current = null;
+      if (!navLockRef.current && window.scrollY <= 16) {
         return 'hero';
       }
 
@@ -149,7 +131,7 @@ export function useSectionNavigation() {
         if (performance.now() < lock.expiresAt) {
           return lock.id;
         }
-        navLockRef.current = null;
+        clearNavLock();
       }
 
       if (window.scrollY <= 16) {
@@ -198,11 +180,18 @@ export function useSectionNavigation() {
       const atPageBottom =
         window.scrollY + vh >= document.documentElement.scrollHeight - 24;
       const atPageTop = window.scrollY <= 16;
-      const lockedId = navLockRef.current?.id ?? null;
+      const lock = navLockRef.current;
+      const lockedId = lock?.id ?? null;
+      const fromId = lock?.fromId ?? null;
 
       for (const section of sections) {
         if (!enabled) {
           section.removeAttribute('data-section-reveal');
+          continue;
+        }
+
+        // During a programmatic nav jump, avoid animating intermediate sections we fly past.
+        if (lockedId && section.id !== lockedId && section.id !== fromId) {
           continue;
         }
 
@@ -250,12 +239,17 @@ export function useSectionNavigation() {
     };
 
     const interruptNavAnimation = () => {
-      const wasActive = navLockRef.current !== null || scrollAnimRef.current !== null;
-      stopScrollAnimation();
-      if (wasActive) {
-        navLockRef.current = null;
+      if (navLockRef.current !== null) {
+        clearNavLock();
         scheduleUpdate();
       }
+    };
+
+    const handleScrollEnd = () => {
+      if (navLockRef.current !== null) {
+        clearNavLock();
+      }
+      scheduleUpdate();
     };
 
     const handlePointerDown = (event: PointerEvent) => {
@@ -305,6 +299,7 @@ export function useSectionNavigation() {
     }
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('scrollend', handleScrollEnd, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
     window.addEventListener('wheel', interruptNavAnimation, { passive: true });
     window.addEventListener('touchstart', interruptNavAnimation, { passive: true });
@@ -313,10 +308,11 @@ export function useSectionNavigation() {
     motionQuery.addEventListener('change', scheduleUpdate);
 
     return () => {
-      stopScrollAnimation();
+      clearNavLock();
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
       window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('scrollend', handleScrollEnd);
       window.removeEventListener('resize', scheduleUpdate);
       window.removeEventListener('wheel', interruptNavAnimation);
       window.removeEventListener('touchstart', interruptNavAnimation);
@@ -324,7 +320,7 @@ export function useSectionNavigation() {
       window.removeEventListener('keydown', handleKeyDown);
       motionQuery.removeEventListener('change', scheduleUpdate);
     };
-  }, [stopScrollAnimation]);
+  }, [clearNavLock]);
 
   return { activeSection, navigateToSection };
 }

@@ -313,6 +313,10 @@
     }
   }
 
+  html[data-nav-scrolling="true"] {
+    scroll-snap-type: none;
+  }
+
   *,
   *::before,
   *::after {
