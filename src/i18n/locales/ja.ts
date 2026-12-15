@@ -24,7 +24,7 @@ export const jaTranslation: PortfolioTranslation = {
       location: 'インドネシア・ジャカルタ',
       headline: 'アプリを支えるバックエンドと API をつくります。',
       about:
-        'はじめまして、実務経験2.5年のバックエンドエンジニアです。自動車ディーラー管理やサプライチェーン基盤、ERP自動化・請求処理まで幅広く手がけ、主に C# (.NET Framework)、Go、PHP (Laravel)、SQL Server、PostgreSQL で開発しています。',
+        'はじめまして、実務経験2.5年のバックエンドエンジニアです。自動車ディーラー管理やサプライチェーン基盤、ERP自動化・請求処理まで幅広く手がけ、主に C# (.NET 8 / ASP.NET Core・.NET Framework)、Go、PHP (Laravel)、SQL Server、PostgreSQL で開発しています。',
       downloadCvCta: 'CV をダウンロード',
       secondaryCta: 'つくったものを見る',
       portraitAriaLabel: 'Octavionus Chandra のプロフィール写真',
@@ -43,8 +43,8 @@ export const jaTranslation: PortfolioTranslation = {
           index: '01',
           title: 'API・バックエンド構築',
           description:
-            'C# (.NET Framework)、Go、PHP (Laravel) を用い、Web・モバイル・ERP 向けのクリーンで信頼性の高い GET/POST エンドポイントを開発します。',
-          tags: ['C# / .NET Framework', 'Go', 'PHP (Laravel)', 'REST API'],
+            'C# (.NET 8 / ASP.NET Core・.NET Framework)、Go、PHP (Laravel) を用い、Web・モバイル・ERP 向けのクリーンで信頼性の高い GET/POST エンドポイントを開発します。',
+          tags: ['C# / .NET', 'Go', 'PHP (Laravel)', 'REST API'],
         },
         {
           id: 'database-architecture',
@@ -97,7 +97,7 @@ export const jaTranslation: PortfolioTranslation = {
           category: 'dotnet',
           categoryLabel: 'C# / .NET',
           summary:
-            'Toyota ディーラー管理システムと MPM (Honda) サプライチェーン管理という 2 つの大きな自動車向け基盤を支える C# (.NET Framework) Web バックエンドと SQL Server データベース。',
+            'Toyota ディーラー管理システム (.NET Framework 4.8 / 4.5.2 / 4.5) と MPM (Honda) サプライチェーン管理 (.NET 8) という 2 つの大きな自動車向け基盤を支える C# (.NET 8 / ASP.NET Core・.NET Framework) Web バックエンドと SQL Server データベース。',
           metrics: [
             { value: '>80%', label: '10モジュールでのテスト網羅率' },
             { value: '-10ms', label: 'API 平均レスポンス時間を短縮' },
@@ -106,7 +106,7 @@ export const jaTranslation: PortfolioTranslation = {
             {
               label: 'Web バックエンド',
               detail:
-                'C# と .NET Framework で中心となるバックエンド機能を開発し、Toyota のディーラー業務や MPM (Honda) のサプライチェーン処理を動かしました。',
+                'C# を使い、Toyota ディーラー管理システム向けには .NET Framework (4.8 / 4.5.2 / 4.5)、MPM (Honda) サプライチェーン管理向けには .NET 8 / ASP.NET Core で中心となるバックエンド機能を開発しました。',
             },
             {
               label: 'DB の追加・更新',
@@ -121,6 +121,7 @@ export const jaTranslation: PortfolioTranslation = {
           ],
           stack: [
             'C#',
+            '.NET 8 / ASP.NET Core',
             '.NET Framework',
             'SQL Server',
             'DB 設計',
@@ -251,12 +252,12 @@ export const jaTranslation: PortfolioTranslation = {
           period: '2025年7月 – 2026年10月',
           duration: '1年4ヶ月',
           stackLabel: '担当',
-          stack: ['C#', '.NET Framework', '変更対応', 'QA・テスト'],
+          stack: ['C#', '.NET 8 / ASP.NET Core', '.NET Framework', 'QA・テスト'],
           highlights: [
             {
               lead: '仕様書に沿った実装',
               summary:
-                'クライアントの設計書をもとに、C# と .NET Framework で自動車向けプラットフォームのバックエンド機能を開発',
+                'クライアントの設計書をもとに、C# (.NET 8 / ASP.NET Core および .NET Framework 4.8/4.5.2/4.5) で Toyota や MPM (Honda) 向けプラットフォームのバックエンド機能を開発',
             },
             {
               lead: '依頼に応じた DB 更新',

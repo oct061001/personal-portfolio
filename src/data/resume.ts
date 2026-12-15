@@ -83,6 +83,8 @@ export const RESUME_DATA = {
       label: 'Languages & Frameworks',
       items: [
         { name: 'C#', iconSrc: csharpDotnetIcon },
+        { name: '.NET 8', iconSrc: dotnetIcon },
+        { name: 'ASP.NET Core', iconSrc: dotnetIcon },
         { name: '.NET Framework', iconSrc: dotnetIcon },
         { name: 'Go', iconSrc: goIcon },
         { name: 'PHP (Laravel)', iconSrc: laravelIcon },

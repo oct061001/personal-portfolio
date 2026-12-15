@@ -24,7 +24,7 @@ export const idTranslation: PortfolioTranslation = {
       location: 'Jakarta, Indonesia',
       headline: 'Saya membangun backend & API di balik aplikasi.',
       about:
-        'Halo, saya Backend Engineer dengan 2,5 tahun pengalaman. Pengalaman saya mencakup platform manajemen dealer, supply chain, hingga otomasi ERP dan penagihan. Sehari-hari saya banyak membangun dengan C# (.NET Framework), Go, PHP (Laravel), SQL Server, dan PostgreSQL.',
+        'Halo, saya Backend Engineer dengan 2,5 tahun pengalaman. Pengalaman saya mencakup platform manajemen dealer, supply chain, hingga otomasi ERP dan penagihan. Sehari-hari saya banyak membangun dengan C# (.NET 8 / ASP.NET Core & .NET Framework), Go, PHP (Laravel), SQL Server, dan PostgreSQL.',
       downloadCvCta: 'Unduh CV',
       secondaryCta: 'Lihat Hasil Kerja',
       portraitAriaLabel: 'Foto profil Octavionus Chandra',
@@ -43,8 +43,8 @@ export const idTranslation: PortfolioTranslation = {
           index: '01',
           title: 'API & Layanan Backend',
           description:
-            'Endpoint GET/POST dan layanan backend yang rapi serta andal dengan C# (.NET Framework), Go, dan PHP (Laravel) untuk web, mobile, dan ERP.',
-          tags: ['C# / .NET Framework', 'Go', 'PHP (Laravel)', 'REST API'],
+            'Endpoint GET/POST dan layanan backend yang rapi serta andal dengan C# (.NET 8 / ASP.NET Core & .NET Framework), Go, dan PHP (Laravel) untuk web, mobile, dan ERP.',
+          tags: ['C# / .NET', 'Go', 'PHP (Laravel)', 'REST API'],
         },
         {
           id: 'database-architecture',
@@ -97,7 +97,7 @@ export const idTranslation: PortfolioTranslation = {
           category: 'dotnet',
           categoryLabel: 'C# / .NET',
           summary:
-            'Backend web C# (.NET Framework) dan database SQL Server untuk dua platform besar di dunia otomotif: Toyota Dealer Management System dan MPM (Honda) Supply Chain Management.',
+            'Backend web C# (.NET 8 / ASP.NET Core dan .NET Framework) serta database SQL Server untuk dua platform besar di dunia otomotif: Toyota Dealer Management System (.NET Framework 4.8, 4.5.2 & 4.5) dan MPM (Honda) Supply Chain Management (.NET 8).',
           metrics: [
             { value: '>80%', label: 'Cakupan tes di 10 modul' },
             { value: '-10ms', label: 'Rata-rata respons API lebih cepat' },
@@ -106,7 +106,7 @@ export const idTranslation: PortfolioTranslation = {
             {
               label: 'Backend Web',
               detail:
-                'Membangun modul backend inti dengan C# dan .NET Framework untuk menangani alur manajemen dealer Toyota dan operasional supply chain MPM (Honda).',
+                'Membangun modul backend inti dengan C# — menggunakan .NET Framework (4.8, 4.5.2 & 4.5) untuk Toyota Dealer Management System dan .NET 8 / ASP.NET Core untuk MPM (Honda) Supply Chain Management.',
             },
             {
               label: 'Update Database',
@@ -121,6 +121,7 @@ export const idTranslation: PortfolioTranslation = {
           ],
           stack: [
             'C#',
+            '.NET 8 / ASP.NET Core',
             '.NET Framework',
             'SQL Server',
             'Desain Database',
@@ -251,12 +252,12 @@ export const idTranslation: PortfolioTranslation = {
           period: 'Juli 2025 – Oktober 2026',
           duration: '1 thn 4 bln',
           stackLabel: 'Fokus',
-          stack: ['C#', '.NET Framework', 'Change Request', 'QA & Testing'],
+          stack: ['C#', '.NET 8 / ASP.NET Core', '.NET Framework', 'QA & Testing'],
           highlights: [
             {
               lead: 'Mengerjakan Sesuai Desain Klien',
               summary:
-                'Membangun modul backend dengan C# dan .NET Framework mengikuti dokumen desain klien untuk platform otomotif enterprise',
+                'Membangun modul backend dengan C# (.NET 8 / ASP.NET Core dan .NET Framework 4.8/4.5.2/4.5) mengikuti dokumen desain klien untuk platform otomotif Toyota dan MPM (Honda)',
             },
             {
               lead: 'Menyesuaikan Database Saat Ada Perubahan',

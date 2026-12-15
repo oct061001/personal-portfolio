@@ -24,7 +24,7 @@ export const zhTranslation: PortfolioTranslation = {
       location: '印度尼西亚 · 雅加达',
       headline: '专注于构建应用背后的稳定后端与 API。',
       about:
-        '你好，我是一名拥有 2.5 年经验的后端工程师。过往项目涵盖经销商管理、供应链平台到 ERP 自动化与合同计费，主要使用 C# (.NET Framework)、Go、PHP (Laravel)、SQL Server 和 PostgreSQL 进行开发。',
+        '你好，我是一名拥有 2.5 年经验的后端工程师。过往项目涵盖经销商管理、供应链平台到 ERP 自动化与合同计费，主要使用 C# (.NET 8 / ASP.NET Core 与 .NET Framework)、Go、PHP (Laravel)、SQL Server 和 PostgreSQL 进行开发。',
       downloadCvCta: '下载简历',
       secondaryCta: '查看项目成果',
       portraitAriaLabel: 'Octavionus Chandra 的个人照片',
@@ -42,8 +42,8 @@ export const zhTranslation: PortfolioTranslation = {
           index: '01',
           title: 'API 与后端服务',
           description:
-            '使用 C# (.NET Framework)、Go 和 PHP (Laravel) 打造干净可靠的 GET/POST 接口与后端服务，满足 Web、移动端与 ERP 系统需求。',
-          tags: ['C# / .NET Framework', 'Go', 'PHP (Laravel)', 'REST API'],
+            '使用 C# (.NET 8 / ASP.NET Core 与 .NET Framework)、Go 和 PHP (Laravel) 打造干净可靠的 GET/POST 接口与后端服务，满足 Web、移动端与 ERP 系统需求。',
+          tags: ['C# / .NET', 'Go', 'PHP (Laravel)', 'REST API'],
         },
         {
           id: 'database-architecture',
@@ -96,7 +96,7 @@ export const zhTranslation: PortfolioTranslation = {
           category: 'dotnet',
           categoryLabel: 'C# / .NET',
           summary:
-            '用 C# (.NET Framework) 和 SQL Server 为两大汽车业务平台（Toyota 经销商管理系统和 MPM Honda 供应链管理系统）打造的 Web 后端。',
+            '用 C# (.NET 8 / ASP.NET Core 与 .NET Framework) 和 SQL Server 为两大汽车业务平台——Toyota 经销商管理系统 (.NET Framework 4.8 / 4.5.2 / 4.5) 和 MPM (Honda) 供应链管理系统 (.NET 8) 打造的 Web 后端。',
           metrics: [
             { value: '>80%', label: '10 个模块测试覆盖率' },
             { value: '-10ms', label: 'API 平均响应耗时缩短' },
@@ -105,7 +105,7 @@ export const zhTranslation: PortfolioTranslation = {
             {
               label: 'Web 后端开发',
               detail:
-                '使用 C# 与 .NET Framework 开发核心后端模块，支持 Toyota 经销商日常管理流程和 MPM (Honda) 供应链业务。',
+                '使用 C# 开发核心后端模块——分别基于 .NET Framework (4.8 / 4.5.2 / 4.5) 支撑 Toyota 经销商管理流程，以及基于 .NET 8 / ASP.NET Core 支撑 MPM (Honda) 供应链业务。',
             },
             {
               label: '数据库更新',
@@ -120,6 +120,7 @@ export const zhTranslation: PortfolioTranslation = {
           ],
           stack: [
             'C#',
+            '.NET 8 / ASP.NET Core',
             '.NET Framework',
             'SQL Server',
             '数据库设计',
@@ -241,12 +242,12 @@ export const zhTranslation: PortfolioTranslation = {
           period: '2025年7月 – 2026年10月',
           duration: '1年4个月',
           stackLabel: '方向',
-          stack: ['C#', '.NET Framework', '需求变更', 'QA 与测试'],
+          stack: ['C#', '.NET 8 / ASP.NET Core', '.NET Framework', 'QA 与测试'],
           highlights: [
             {
               lead: '按客户文档开发',
               summary:
-                '按照客户的设计说明书，使用 C# 和 .NET Framework 为汽车业务平台开发后端模块',
+                '按照客户的设计说明书，使用 C# (.NET 8 / ASP.NET Core 与 .NET Framework 4.8/4.5.2/4.5) 为 Toyota 和 MPM (Honda) 汽车业务平台开发后端模块',
             },
             {
               lead: '随需求调整数据库',

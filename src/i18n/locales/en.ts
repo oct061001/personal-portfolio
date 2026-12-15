@@ -24,7 +24,7 @@ export const enTranslation: PortfolioTranslation = {
       location: 'Jakarta, Indonesia',
       headline: 'I build the backends & APIs apps run on.',
       about:
-        "Hi, I'm a Backend Engineer with 2.5 Years of Experience. My experience ranges from dealer management and supply chain platforms to ERP automation and billing, I mostly build with C# (.NET Framework), Go, PHP (Laravel), SQL Server, and PostgreSQL.",
+        "Hi, I'm a Backend Engineer with 2.5 Years of Experience. My experience ranges from dealer management and supply chain platforms to ERP automation and billing, I mostly build with C# (.NET 8 / ASP.NET Core & .NET Framework), Go, PHP (Laravel), SQL Server, and PostgreSQL.",
       downloadCvCta: 'Download CV',
       secondaryCta: "See What I've Built",
       portraitAriaLabel: 'Portrait of Octavionus Chandra',
@@ -43,8 +43,8 @@ export const enTranslation: PortfolioTranslation = {
           index: '01',
           title: 'APIs & Backend Services',
           description:
-            'Clean, reliable GET/POST endpoints and backend services in C# (.NET Framework), Go, and PHP (Laravel) built for web apps, mobile clients, and ERPs.',
-          tags: ['C# / .NET Framework', 'Go', 'PHP (Laravel)', 'REST API'],
+            'Clean, reliable GET/POST endpoints and backend services in C# (.NET 8 / ASP.NET Core & .NET Framework), Go, and PHP (Laravel) built for web apps, mobile clients, and ERPs.',
+          tags: ['C# / .NET', 'Go', 'PHP (Laravel)', 'REST API'],
         },
         {
           id: 'database-architecture',
@@ -97,7 +97,7 @@ export const enTranslation: PortfolioTranslation = {
           category: 'dotnet',
           categoryLabel: 'C# / .NET',
           summary:
-            'Web backends and SQL Server databases built in C# and .NET Framework for two large automotive platforms: Toyota Dealer Management System and MPM (Honda) Supply Chain Management.',
+            'Web backends and SQL Server databases built in C# (.NET 8 / ASP.NET Core and .NET Framework) for two large automotive platforms: Toyota Dealer Management System (.NET Framework 4.8, 4.5.2 & 4.5) and MPM (Honda) Supply Chain Management (.NET 8).',
           metrics: [
             { value: '>80%', label: 'Test coverage across 10 modules' },
             { value: '-10ms', label: 'Faster avg API response time' },
@@ -106,7 +106,7 @@ export const enTranslation: PortfolioTranslation = {
             {
               label: 'Web Backends',
               detail:
-                'Built core backend modules in C# and .NET Framework to power Toyota dealer management workflows and MPM (Honda) supply chain processes.',
+                'Built core backend modules in C# — using .NET Framework (4.8, 4.5.2 & 4.5) for Toyota Dealer Management System and .NET 8 / ASP.NET Core for MPM (Honda) Supply Chain Management.',
             },
             {
               label: 'Database Updates',
@@ -121,6 +121,7 @@ export const enTranslation: PortfolioTranslation = {
           ],
           stack: [
             'C#',
+            '.NET 8 / ASP.NET Core',
             '.NET Framework',
             'SQL Server',
             'Database Design',
@@ -251,12 +252,12 @@ export const enTranslation: PortfolioTranslation = {
           period: 'July 2025 – October 2026',
           duration: '1 yr 4 mos',
           stackLabel: 'Stack',
-          stack: ['C#', '.NET Framework', 'Change Requests', 'QA & Testing'],
+          stack: ['C#', '.NET 8 / ASP.NET Core', '.NET Framework', 'QA & Testing'],
           highlights: [
             {
               lead: 'Working from Client Specs',
               summary:
-                'Built backend modules in C# and .NET Framework following client design specs for large automotive platforms',
+                'Built backend modules in C# (.NET 8 / ASP.NET Core and .NET Framework 4.8/4.5.2/4.5) following client design specs for Toyota and MPM (Honda) automotive platforms',
             },
             {
               lead: 'Updating Databases on Demand',
