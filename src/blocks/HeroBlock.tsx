@@ -18,15 +18,12 @@ export function HeroBlock({ onNavigate }: HeroBlockProps) {
       <div className="hero-ambient" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-copy">
-          <div className="hero-eyebrow-row">
-            <p className="hero-eyebrow">
-              <span className="status-dot" aria-hidden="true" />
-              <span>
-                {t.hero.eyebrowRole} · {t.hero.location}
-              </span>
-            </p>
-            <span className="hero-availability-badge">{t.hero.availabilityBadge}</span>
-          </div>
+          <p className="hero-eyebrow">
+            <span className="status-dot" aria-hidden="true" />
+            <span>
+              {t.hero.eyebrowRole} · {t.hero.location}
+            </span>
+          </p>
 
           <h1 id="hero-heading" className="hero-title" tabIndex={-1}>
             {profile.name}

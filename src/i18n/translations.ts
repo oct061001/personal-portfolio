@@ -90,7 +90,6 @@ export interface PortfolioTranslation {
   hero: {
     eyebrowRole: string;
     location: string;
-    availabilityBadge: string;
     headline: string;
     about: string;
     downloadCvCta: string;

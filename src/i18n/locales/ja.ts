@@ -22,7 +22,6 @@ export const jaTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: 'バックエンドエンジニア',
       location: 'インドネシア・ジャカルタ',
-      availabilityBadge: 'バックエンド・業務委託のご相談可',
       headline: 'アプリを支えるバックエンドと API をつくります。',
       about:
         'はじめまして、実務経験2.5年のバックエンドエンジニアです。自動車ディーラー管理やサプライチェーン基盤、ERP自動化・請求処理まで幅広く手がけ、主に C# (.NET Framework)、Go、PHP (Laravel)、SQL Server、PostgreSQL で開発しています。',

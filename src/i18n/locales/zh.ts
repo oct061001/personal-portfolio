@@ -22,7 +22,6 @@ export const zhTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: '后端工程师',
       location: '印度尼西亚 · 雅加达',
-      availabilityBadge: '可接后端全职与自由职业项目',
       headline: '专注于构建应用背后的稳定后端与 API。',
       about:
         '你好，我是一名拥有 2.5 年经验的后端工程师。过往项目涵盖经销商管理、供应链平台到 ERP 自动化与合同计费，主要使用 C# (.NET Framework)、Go、PHP (Laravel)、SQL Server 和 PostgreSQL 进行开发。',

@@ -22,7 +22,6 @@ export const idTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: 'Backend Engineer',
       location: 'Jakarta, Indonesia',
-      availabilityBadge: 'Terbuka untuk Peran Backend & Freelance',
       headline: 'Saya membangun backend & API di balik aplikasi.',
       about:
         'Halo, saya Backend Engineer dengan 2,5 tahun pengalaman. Pengalaman saya mencakup platform manajemen dealer, supply chain, hingga otomasi ERP dan penagihan. Sehari-hari saya banyak membangun dengan C# (.NET Framework), Go, PHP (Laravel), SQL Server, dan PostgreSQL.',

@@ -22,7 +22,6 @@ export const enTranslation: PortfolioTranslation = {
     hero: {
       eyebrowRole: 'Backend Engineer',
       location: 'Jakarta, Indonesia',
-      availabilityBadge: 'Open to Backend & Freelance Roles',
       headline: 'I build the backends & APIs apps run on.',
       about:
         "Hi, I'm a Backend Engineer with 2.5 Years of Experience. My experience ranges from dealer management and supply chain platforms to ERP automation and billing, I mostly build with C# (.NET Framework), Go, PHP (Laravel), SQL Server, and PostgreSQL.",

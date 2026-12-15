@@ -1964,27 +1964,6 @@
     color: var(--text-inset-secondary);
   }
 
-  .hero-eyebrow-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 0.85rem;
-  }
-
-  .hero-availability-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.65rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in oklab, #22c55e 38%, transparent);
-    background-color: color-mix(in oklab, #22c55e 12%, transparent);
-    color: #22c55e;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
   .system-diagram {
     display: grid;
     gap: 0.45rem;
