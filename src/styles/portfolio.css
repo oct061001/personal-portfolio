@@ -307,6 +307,12 @@
     scroll-padding-top: var(--header-height);
   }
 
+  @media (max-width: 980px), (hover: none) and (pointer: coarse) {
+    html {
+      scroll-snap-type: none;
+    }
+  }
+
   *,
   *::before,
   *::after {
@@ -538,7 +544,7 @@
   }
 
   .block--hero {
-    min-block-size: calc(100dvb - var(--header-height));
+    min-block-size: calc(100svb - var(--header-height));
     padding-block: clamp(3.5rem, 7dvh, 5.5rem);
   }
 
@@ -2952,9 +2958,22 @@
       gap: 0.35rem;
     }
 
+    .contact-list__value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.75rem;
+    }
+
     .contact-list__link {
-      white-space: normal;
-      overflow-wrap: anywhere;
+      flex: 1 1 auto;
+      max-inline-size: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      overflow-wrap: normal;
+      font-size: 0.875rem;
     }
   }
 
@@ -3381,41 +3400,75 @@
       animation: tab-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Section Reveal Container + Snappy One-Way Choreography */
+    /* Section Reveal Container + Directional Enter / Exit / Re-enter Choreography */
     [data-block] > .container {
       transition:
-        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-block][data-section-reveal="pending"]:not(:focus-within) > .container {
+    [data-block][data-section-reveal^="exited-"]:not(:focus-within) > .container {
       opacity: 0;
       pointer-events: none;
       transition:
-        opacity 260ms ease-out,
-        transform 260ms ease-out;
+        opacity 280ms cubic-bezier(0.4, 0, 1, 1),
+        transform 280ms cubic-bezier(0.4, 0, 1, 1);
+    }
+
+    [data-block][data-section-reveal="exited-below"]:not(:focus-within) > .container {
+      transform: translateY(24px) scale(0.985);
+    }
+
+    [data-block][data-section-reveal="exited-above"]:not(:focus-within) > .container {
+      transform: translateY(-20px) scale(0.985);
     }
 
     [data-block][data-section-reveal="visible"] > .container,
     [data-block]:focus-within > .container {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
       pointer-events: auto;
+    }
+
+    [data-block] .section-heading {
+      transition:
+        opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-block][data-section-reveal="exited-below"]:not(:focus-within) .section-heading {
+      opacity: 0;
+      transform: translateY(14px);
+      transition-duration: 240ms;
+      transition-timing-function: ease-out;
+    }
+
+    [data-block][data-section-reveal="exited-above"]:not(:focus-within) .section-heading {
+      opacity: 0;
+      transform: translateY(-12px);
+      transition-duration: 240ms;
+      transition-timing-function: ease-out;
+    }
+
+    [data-block][data-section-reveal="visible"] .section-heading,
+    [data-block]:focus-within .section-heading {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     [data-block] .section-heading__rule {
       transform-origin: inline-start;
       transition:
-        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 540ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-block][data-section-reveal="pending"]:not(:focus-within) .section-heading__rule {
+    [data-block][data-section-reveal^="exited-"]:not(:focus-within) .section-heading__rule {
       transform: scaleX(0.25);
       opacity: 0.35;
       transition:
-        transform 260ms ease-out,
-        opacity 260ms ease-out;
+        transform 240ms ease-out,
+        opacity 240ms ease-out;
     }
 
     [data-block][data-section-reveal="visible"] .section-heading__rule,
@@ -3424,11 +3477,51 @@
       opacity: 1;
     }
 
-    /* Services (#services): Staggered Snappy Rise */
+    /* Hero (#hero): Split Copy & Portrait Stage Glide */
+    #hero .hero-copy,
+    #hero .hero-stage {
+      transition:
+        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #hero[data-section-reveal="visible"] .hero-stage {
+      transition-delay: 55ms;
+    }
+
+    #hero[data-section-reveal="exited-above"]:not(:focus-within) .hero-copy {
+      opacity: 0;
+      transform: translateY(-18px);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    #hero[data-section-reveal="exited-above"]:not(:focus-within) .hero-stage {
+      opacity: 0;
+      transform: translateY(-28px) scale(0.96);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    #hero[data-section-reveal="exited-below"]:not(:focus-within) .hero-copy {
+      opacity: 0;
+      transform: translateY(18px);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    #hero[data-section-reveal="exited-below"]:not(:focus-within) .hero-stage {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    /* Services (#services): Staggered Directional Rise & Exit */
     #services .service-card {
       transition:
-        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
         background-color 190ms ease,
         border-color 190ms ease,
         box-shadow 190ms ease,
@@ -3436,51 +3529,86 @@
     }
 
     #services[data-section-reveal="visible"] .service-card:nth-child(2) {
-      transition-delay: 40ms;
+      transition-delay: 50ms;
     }
 
     #services[data-section-reveal="visible"] .service-card:nth-child(3) {
-      transition-delay: 80ms;
+      transition-delay: 100ms;
     }
 
     #services[data-section-reveal="visible"] .service-card:nth-child(4) {
-      transition-delay: 120ms;
+      transition-delay: 150ms;
     }
 
-    #services[data-section-reveal="pending"]:not(:focus-within) .service-card {
+    #services[data-section-reveal="exited-below"]:not(:focus-within) .service-card {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(22px) scale(0.97);
+      transition-duration: 250ms;
+      transition-delay: 0ms;
+    }
+
+    #services[data-section-reveal="exited-above"]:not(:focus-within) .service-card {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.97);
+      transition-duration: 250ms;
+      transition-delay: 0ms;
     }
 
     /* Systems (#systems): Stage Scale-Settle */
     #systems .systems-explorer {
       transition:
-        opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #systems[data-section-reveal="pending"]:not(:focus-within) .systems-explorer {
+    #systems[data-section-reveal="visible"] .systems-explorer {
+      transition-delay: 45ms;
+    }
+
+    #systems[data-section-reveal="exited-below"]:not(:focus-within) .systems-explorer {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(20px) scale(0.98);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
     }
 
-    /* Experience (#experience): Career Explorer Rise */
+    #systems[data-section-reveal="exited-above"]:not(:focus-within) .systems-explorer {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.98);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    /* Experience (#experience): Career Explorer Glide */
     #experience .career-explorer {
       transition:
-        opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #experience[data-section-reveal="pending"]:not(:focus-within) .career-explorer {
+    #experience[data-section-reveal="visible"] .career-explorer {
+      transition-delay: 45ms;
+    }
+
+    #experience[data-section-reveal="exited-below"]:not(:focus-within) .career-explorer {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(20px) scale(0.98);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
     }
 
-    /* Skills (#skills): Carousel Scale-Rise */
+    #experience[data-section-reveal="exited-above"]:not(:focus-within) .career-explorer {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.98);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    /* Skills (#skills): Carousel Scale-Rise & Exit */
     #skills .skill-carousel-card {
       transition:
-        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
         background-color 190ms ease,
         border-color 190ms ease,
         box-shadow 190ms ease,
@@ -3488,19 +3616,28 @@
     }
 
     #skills[data-section-reveal="visible"] .skill-carousel-card:nth-child(2) {
-      transition-delay: 45ms;
+      transition-delay: 55ms;
     }
 
     #skills[data-section-reveal="visible"] .skill-carousel-card:nth-child(3) {
-      transition-delay: 90ms;
+      transition-delay: 110ms;
     }
 
-    #skills[data-section-reveal="pending"]:not(:focus-within) .skill-carousel-card {
+    #skills[data-section-reveal="exited-below"]:not(:focus-within) .skill-carousel-card {
       opacity: 0;
-      transform: translateY(20px) scale(0.97);
+      transform: translateY(24px) scale(0.96);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
     }
 
-    /* Contact (#contact): Perspective Panel Rise */
+    #skills[data-section-reveal="exited-above"]:not(:focus-within) .skill-carousel-card {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.96);
+      transition-duration: 260ms;
+      transition-delay: 0ms;
+    }
+
+    /* Contact (#contact): Perspective Panel Rise & Exit */
     #contact .contact-panel {
       transition:
         opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -3509,9 +3646,16 @@
         box-shadow 190ms ease;
     }
 
-    #contact[data-section-reveal="pending"]:not(:focus-within) .contact-panel {
+    #contact[data-section-reveal="exited-below"]:not(:focus-within) .contact-panel {
       opacity: 0;
-      transform: perspective(1000px) rotateX(6deg) translateY(26px) scale(0.96);
+      transform: perspective(1000px) rotateX(6deg) translateY(28px) scale(0.96);
+      transition-duration: 280ms;
+    }
+
+    #contact[data-section-reveal="exited-above"]:not(:focus-within) .contact-panel {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(-5deg) translateY(-22px) scale(0.96);
+      transition-duration: 280ms;
     }
   }
 }

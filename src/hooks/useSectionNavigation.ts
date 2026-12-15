@@ -25,10 +25,12 @@ function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
+type SectionRevealState = 'visible' | 'exited-above' | 'exited-below';
+
 export function useSectionNavigation() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const activeRef = useRef<SectionId>('hero');
-  const visibleIdsRef = useRef<Set<string>>(new Set(['hero']));
+  const revealStateRef = useRef<Map<string, SectionRevealState>>(new Map([['hero', 'visible']]));
   const scrollAnimRef = useRef<{ rafId: number } | null>(null);
   const navLockRef = useRef<{
     id: SectionId;
@@ -78,9 +80,9 @@ export function useSectionNavigation() {
       activeRef.current = id;
       setActiveSection(id);
 
-      // Reveal destination immediately without blanking already-visited sections.
+      // Reveal destination immediately so it transitions in from its directional exited state.
       if (!prefersReducedMotion) {
-        visibleIdsRef.current.add(id);
+        revealStateRef.current.set(id, 'visible');
         const destEl = document.getElementById(id);
         destEl?.setAttribute('data-section-reveal', 'visible');
       }
@@ -189,10 +191,13 @@ export function useSectionNavigation() {
     const syncReveals = () => {
       const enabled = motionQuery.matches;
       const vh = window.innerHeight;
-      const enterTop = vh * 0.92;
-      const enterBottom = vh * 0.08;
+      const enterTop = vh * 0.84;
+      const enterBottom = vh * 0.16;
+      const exitAboveBottom = vh * 0.08;
+      const exitBelowTop = vh * 0.92;
       const atPageBottom =
         window.scrollY + vh >= document.documentElement.scrollHeight - 24;
+      const atPageTop = window.scrollY <= 16;
       const lockedId = navLockRef.current?.id ?? null;
 
       for (const section of sections) {
@@ -201,25 +206,28 @@ export function useSectionNavigation() {
           continue;
         }
 
-        if (lockedId === section.id) {
-          visibleIdsRef.current.add(section.id);
-        }
+        const prevState = revealStateRef.current.get(section.id) ?? 'exited-below';
+        let nextState: SectionRevealState = prevState;
 
-        if (atPageBottom && section.id === sections[sections.length - 1].id) {
-          visibleIdsRef.current.add(section.id);
-        }
-
-        if (!visibleIdsRef.current.has(section.id)) {
+        if (
+          lockedId === section.id ||
+          (atPageTop && section.id === 'hero') ||
+          (atPageBottom && section.id === sections[sections.length - 1].id)
+        ) {
+          nextState = 'visible';
+        } else {
           const rect = section.getBoundingClientRect();
           if (rect.top <= enterTop && rect.bottom >= enterBottom) {
-            visibleIdsRef.current.add(section.id);
+            nextState = 'visible';
+          } else if (rect.bottom < exitAboveBottom) {
+            nextState = 'exited-above';
+          } else if (rect.top > exitBelowTop) {
+            nextState = 'exited-below';
           }
         }
 
-        section.setAttribute(
-          'data-section-reveal',
-          visibleIdsRef.current.has(section.id) ? 'visible' : 'pending',
-        );
+        revealStateRef.current.set(section.id, nextState);
+        section.setAttribute('data-section-reveal', nextState);
       }
     };
 
@@ -262,17 +270,23 @@ export function useSectionNavigation() {
       }
     };
 
-    // Initialize visible set from initial viewport before first observation.
-    visibleIdsRef.current.clear();
+    // Initialize section reveal states from initial viewport before first observation.
+    revealStateRef.current.clear();
     const initialVh = window.innerHeight;
+    let hasVisibleInitial = false;
     for (const section of sections) {
       const rect = section.getBoundingClientRect();
-      if (rect.top <= initialVh * 0.65 && rect.bottom >= initialVh * 0.35) {
-        visibleIdsRef.current.add(section.id);
+      if (rect.top <= initialVh * 0.84 && rect.bottom >= initialVh * 0.16) {
+        revealStateRef.current.set(section.id, 'visible');
+        hasVisibleInitial = true;
+      } else if (rect.bottom < initialVh * 0.16) {
+        revealStateRef.current.set(section.id, 'exited-above');
+      } else {
+        revealStateRef.current.set(section.id, 'exited-below');
       }
     }
-    if (visibleIdsRef.current.size === 0) {
-      visibleIdsRef.current.add('hero');
+    if (!hasVisibleInitial) {
+      revealStateRef.current.set('hero', 'visible');
     }
 
     update();
